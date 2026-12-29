@@ -128,7 +128,7 @@ const fresh2 = readdirSync(exportDir).filter(f => f.endsWith('.docx') && statSyn
 ok('concurrent-export-distinct', fresh2.length >= 2, fresh2.join(','))
 
 // single instance: second process must exit, first stays
-const second = spawn(exe, [], {env: {...process.env, WEN_DATA: lib}, stdio: 'ignore'})
+const second = spawn(exe, [], {env: {...process.env, WEN_DATA: lib, WEN_USER_DATA: profile}, stdio: 'ignore'})
 const code = await new Promise(r => { second.on('exit', c => r(c)); setTimeout(() => r('timeout'), 10000) })
 ok('single-instance-second-exits', code === 0, String(code))
 ok('first-instance-alive', await win.isVisible('article'))
