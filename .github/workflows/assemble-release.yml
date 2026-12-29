@@ -1,8 +1,7 @@
 name: Assemble WenCore release chunks
 on: workflow_dispatch
 permissions:
-  contents: read
-  releases: write
+  contents: write
 jobs:
   assemble:
     runs-on: ubuntu-latest
