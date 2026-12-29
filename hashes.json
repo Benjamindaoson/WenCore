@@ -1,0 +1,43 @@
+[
+  {
+    "src": "D:\\Wencore\\desktop\\release\\WenCore-0.4.0-Setup.exe",
+    "kind": "installer",
+    "out": "WenCore-0.4.0-Setup.exe",
+    "bytes": 125594491,
+    "sha256": "d416d24e57358176aae203f2809062adc991bffb99f8405fc5d1d928fd90467e",
+    "parts": [
+      "WenCore-0.4.0-installer.part-00",
+      "WenCore-0.4.0-installer.part-01",
+      "WenCore-0.4.0-installer.part-02",
+      "WenCore-0.4.0-installer.part-03",
+      "WenCore-0.4.0-installer.part-04",
+      "WenCore-0.4.0-installer.part-05",
+      "WenCore-0.4.0-installer.part-06",
+      "WenCore-0.4.0-installer.part-07",
+      "WenCore-0.4.0-installer.part-08",
+      "WenCore-0.4.0-installer.part-09",
+      "WenCore-0.4.0-installer.part-10",
+      "WenCore-0.4.0-installer.part-11"
+    ]
+  },
+  {
+    "src": "D:\\Wencore\\data\\WenCore-0.4.0-source.zip",
+    "kind": "source",
+    "out": "WenCore-0.4.0-source.zip",
+    "bytes": 109241513,
+    "sha256": "851ab970ddd2add5389db3d5b5a5cdf45ac2ab11ad4a76e61a05718cb0763faf",
+    "parts": [
+      "WenCore-0.4.0-source.part-00",
+      "WenCore-0.4.0-source.part-01",
+      "WenCore-0.4.0-source.part-02",
+      "WenCore-0.4.0-source.part-03",
+      "WenCore-0.4.0-source.part-04",
+      "WenCore-0.4.0-source.part-05",
+      "WenCore-0.4.0-source.part-06",
+      "WenCore-0.4.0-source.part-07",
+      "WenCore-0.4.0-source.part-08",
+      "WenCore-0.4.0-source.part-09",
+      "WenCore-0.4.0-source.part-10"
+    ]
+  }
+]
