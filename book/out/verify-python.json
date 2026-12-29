@@ -1,0 +1,156 @@
+{
+  "checks": [
+    {
+      "name": "aiinfra-dev-sample.docx 全部 XML 部件良构",
+      "pass": true,
+      "detail": "4 个部件"
+    },
+    {
+      "name": "aiinfra-dev-sample.docx 关键文本齐全",
+      "pass": true,
+      "detail": "OMML 12，表格 3"
+    },
+    {
+      "name": "aiinfra-dev-sample.docx 含公式与代码",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.docx python-docx 可打开",
+      "pass": true,
+      "detail": "段落 278，表格 3"
+    },
+    {
+      "name": "aiinfra-dev-sample.epub mimetype 首位且未压缩",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.epub container 指向 OPF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.epub OPF 标题/spine/nav",
+      "pass": true,
+      "detail": "title=动手学 AI Infra（研发样本）"
+    },
+    {
+      "name": "aiinfra-dev-sample.epub 正文关键文本",
+      "pass": true,
+      "detail": "MathML 21，LaTeX 回退 4"
+    },
+    {
+      "name": "aiinfra-dev-sample.epub 全部 XML 部件良构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.docx 全部 XML 部件良构",
+      "pass": true,
+      "detail": "4 个部件"
+    },
+    {
+      "name": "ch02-dev-sample.docx 关键文本齐全",
+      "pass": true,
+      "detail": "OMML 12，表格 3"
+    },
+    {
+      "name": "ch02-dev-sample.docx 含公式与代码",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.docx python-docx 可打开",
+      "pass": true,
+      "detail": "段落 62，表格 3"
+    },
+    {
+      "name": "ch02-dev-sample.epub mimetype 首位且未压缩",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.epub container 指向 OPF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.epub OPF 标题/spine/nav",
+      "pass": true,
+      "detail": "title=第2章 计算机如何存储和处理神经网络（研发样本）"
+    },
+    {
+      "name": "ch02-dev-sample.epub 正文关键文本",
+      "pass": true,
+      "detail": "MathML 21，LaTeX 回退 4"
+    },
+    {
+      "name": "ch02-dev-sample.epub 全部 XML 部件良构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02 代码块数量",
+      "pass": true,
+      "detail": "5 个"
+    },
+    {
+      "name": "ch02 代码块 1 运行",
+      "pass": true,
+      "detail": "(2, 3) | (12, 4) | [0. 1. 2. 3. 4. 5.] | (3, 2) (4, 12) | False"
+    },
+    {
+      "name": "ch02 代码块 2 运行",
+      "pass": true,
+      "detail": "True | [0. 1. 2. 3. 4. 5.] | [0. 3. 1. 4. 2. 5.] | False | (4, 8)"
+    },
+    {
+      "name": "ch02 代码块 3 运行",
+      "pass": true,
+      "detail": "float32 32 1.1920929e-07 3.4028235e+38 | float16 16 0.000977 6.55e+04 | True"
+    },
+    {
+      "name": "ch02 代码块 4 运行",
+      "pass": true,
+      "detail": "True"
+    },
+    {
+      "name": "ch02 代码块 5 运行",
+      "pass": true,
+      "detail": "add: 0.0391 s | matmul: 1.4425 s"
+    }
+  ],
+  "codeRuns": [
+    {
+      "block": 1,
+      "ok": true,
+      "stdout": "(2, 3)\n(12, 4)\n[0. 1. 2. 3. 4. 5.]\n(3, 2) (4, 12)\nFalse\n"
+    },
+    {
+      "block": 2,
+      "ok": true,
+      "stdout": "True\n[0. 1. 2. 3. 4. 5.]\n[0. 3. 1. 4. 2. 5.]\nFalse\n(4, 8)\n"
+    },
+    {
+      "block": 3,
+      "ok": true,
+      "stdout": "float32 32 1.1920929e-07 3.4028235e+38\nfloat16 16 0.000977 6.55e+04\nTrue\n"
+    },
+    {
+      "block": 4,
+      "ok": true,
+      "stdout": "True\n"
+    },
+    {
+      "block": 5,
+      "ok": true,
+      "stdout": "add: 0.0391 s\nmatmul: 1.4425 s\n"
+    }
+  ],
+  "summary": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0
+  }
+}

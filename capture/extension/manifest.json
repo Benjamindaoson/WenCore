@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "文枢 · 选区采集",
+  "version": "0.1.0",
+  "permissions": ["activeTab", "scripting"],
+  "action": {"default_popup":"popup.html"}
+}

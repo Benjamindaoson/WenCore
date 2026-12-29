@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WenCore Word 插件 manifest（TaskPaneApp，Word Online / Word 桌面）。
+     实机加载需要 HTTPS 托管（Word Online 强制）；本机无 Word，实机验证 NOT_RUN。
+     开发侧载：Word 桌面「插入 → 我的加载项 → 上传我的加载项」选择本文件（需受信任目录或开发者 sideload）。
+     SourceLocation 默认指向本地静态服务（office/serve.mjs，http://127.0.0.1:8081，
+     根目录 = office/word/dist，由 office/plugin-build.mjs 生成）；
+     Word Online 请改为 HTTPS 地址后重新 sideload。 -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>7d4c2a9e-5b31-4e6a-9c0d-3f8a1b2c9d4e</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>WenCore</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="文枢 WenCore"/>
+  <Description DefaultValue="搜索文枢素材，插入可编辑对象，保存选区，来源回溯与质量检查。"/>
+  <IconUrl DefaultValue="http://127.0.0.1:8081/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="http://127.0.0.1:8081/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="https://github.com/Benjamindaoson/WenCore"/>
+  <AppDomains>
+    <AppDomain>http://127.0.0.1:8081</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="http://127.0.0.1:8081/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="CommandsGroup">
+                <Label resid="CommandsGroup.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
+                </Icon>
+                <Control xsi:type="Button" id="TaskpaneButton">
+                  <Label resid="TaskpaneButton.Label"/>
+                  <Supertip>
+                    <Title resid="TaskpaneButton.Label"/>
+                    <Description resid="TaskpaneButton.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ButtonId1</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="http://127.0.0.1:8081/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="http://127.0.0.1:8081/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="http://127.0.0.1:8081/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="http://127.0.0.1:8081/taskpane.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="http://127.0.0.1:8081/taskpane.html"/>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://github.com/Benjamindaoson/WenCore"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="文枢 WenCore 已就绪"/>
+        <bt:String id="CommandsGroup.Label" DefaultValue="文枢"/>
+        <bt:String id="TaskpaneButton.Label" DefaultValue="文枢素材"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="连接本机文枢服务，搜索素材并插入可编辑对象。"/>
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="打开文枢任务窗格：搜索素材、插入对象、保存选区、来源回溯。"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

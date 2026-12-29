@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文枢 · Word 插件</title>
+<!-- Office.js：真实 Word Online/桌面宿主加载。本地契约测试以 mock 注入，不依赖网络。 -->
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+body{font:14px/1.6 "Microsoft YaHei",sans-serif;margin:0;padding:14px;color:#121815}
+h1{font-size:17px;margin:0 0 10px;color:#005537}
+input{width:100%;box-sizing:border-box;border:1px solid #ccd5d0;border-radius:7px;padding:8px;margin:4px 0}
+button{border:1px solid #c8d7ce;background:white;border-radius:7px;padding:7px 12px;margin:4px 4px 0 0;cursor:pointer}
+button.primary{background:#005537;color:white;border-color:#005537}
+#status{margin:10px 0;color:#005537;min-height:1.4em}
+.hit{border:1px solid #dbe2dd;border-radius:7px;padding:8px;margin-top:8px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#warn-box pre{white-space:pre-wrap;font:12px/1.5 Consolas,monospace;background:#f6f8f7;padding:8px;border-radius:7px;max-height:180px;overflow:auto}
+section{margin-top:14px;border-top:1px solid #eee;padding-top:10px}
+</style>
+</head>
+<body>
+<h1>文枢 WenCore · Word</h1>
+<div id="status" role="status">加载中…</div>
+<section>
+  <strong>连接本机文枢</strong>
+  <input id="url" placeholder="http://127.0.0.1:端口/#密钥（在文枢中复制服务地址）">
+  <button id="connect" class="primary">连接</button>
+</section>
+<div id="connected" hidden>
+  <section>
+    <strong>搜索素材并插入（原生可编辑对象）</strong>
+    <input id="q" placeholder="搜索素材…">
+    <button id="search" class="primary">搜索</button>
+    <div id="results"></div>
+  </section>
+  <section>
+    <strong>保存选区到文枢</strong>
+    <input id="sel-title" placeholder="选区标题（可选）">
+    <button id="save-selection" class="primary">保存选区</button>
+    <button id="check">质量检查</button>
+    <button id="trace">来源回溯</button>
+  </section>
+  <details id="warn-box" hidden><summary>告警与质量检查</summary><pre id="warnings"></pre></details>
+</div>
+<script src="engine.js"></script>
+<script src="taskpane.bundle.js"></script>
+</body>
+</html>

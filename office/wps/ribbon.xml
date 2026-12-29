@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WPS 文字加载项 ribbon 声明（WPS 加载项开发规范：customUI + OnAction 回调）。
+     回调名与 taskpane.js 暴露的 window 函数对应；taskpane 页面由加载项容器打开。
+     实机加载需 WPS 加载项开发环境（jsplugins.xml 注册或开发模式侧载），本机未做 JS 实机
+     侧载（NOT_RUN）；文档对象模型往返已用 KWPS.Application COM 实证（roundtrip.ps1）。 -->
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="onWpsRibbonLoad">
+  <ribbon>
+    <tabs>
+      <tab id="tabWenCore" label="文枢">
+        <group id="grpWenCore" label="文枢素材">
+          <button id="btnWenTaskpane" label="文枢任务窗格" size="large"
+                  imageMso="FileOpen" onAction="onWenOpenTaskpane"/>
+          <button id="btnWenSaveSel" label="保存选区到文枢" size="large"
+                  imageMso="FileSave" onAction="onWenSaveSelection"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

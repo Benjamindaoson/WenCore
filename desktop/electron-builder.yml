@@ -1,0 +1,33 @@
+appId: com.wencore.desktop
+productName: WenCore
+copyright: Copyright © 2026 WenCore
+directories:
+  app: stage
+  output: release
+  buildResources: assets
+asar: false
+files:
+  - "**/*"
+npmRebuild: false
+publish: null
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "WenCore-${version}-Setup.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "文枢 WenCore"
+  uninstallDisplayName: "文枢 WenCore"
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  installerLanguages:
+    - zh_CN
+    - en_US
+  language: 2052

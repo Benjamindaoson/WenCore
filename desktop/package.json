@@ -1,0 +1,16 @@
+{
+  "name": "wencore-desktop",
+  "version": "0.4.0",
+  "private": true,
+  "description": "WenCore standalone Windows desktop shell (Electron)",
+  "main": "main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "stage": "node build.mjs",
+    "dist": "node build.mjs --dist"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.0.0"
+  }
+}

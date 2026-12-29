@@ -1,0 +1,38 @@
+name: Build and publish WenCore 0.4.0
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: |
+          pnpm install --no-frozen-lockfile
+          pnpm --dir desktop install --no-frozen-lockfile
+      - name: Build app and installer
+        run: |
+          pnpm build
+          node desktop/build.mjs --dist
+      - name: Verify packaged app
+        run: |
+          node desktop/verify.mjs desktop/release/win-unpacked/WenCore.exe desktop/release/win-unpacked/resources/app
+          node desktop/verify-extra.mjs desktop/release/win-unpacked/WenCore.exe desktop/release/win-unpacked/resources/app
+          node desktop/verify-runtime.mjs desktop/release/win-unpacked/WenCore.exe desktop/release/win-unpacked/resources/app
+      - name: Package source and hashes
+        shell: pwsh
+        run: |
+          git archive --format=zip --output=WenCore-0.4.0-source.zip HEAD
+          node -e "const fs=require('fs'),c=require('crypto');const h=p=>c.createHash('sha256').update(fs.readFileSync(p)).digest('hex');fs.writeFileSync('WenCore-0.4.0-hashes.json',JSON.stringify({version:'0.4.0',installer:{file:'WenCore-0.4.0-Setup.exe',sha256:h('desktop/release/WenCore-0.4.0-Setup.exe'),bytes:fs.statSync('desktop/release/WenCore-0.4.0-Setup.exe').size},source:{file:'WenCore-0.4.0-source.zip',sha256:h('WenCore-0.4.0-source.zip'),bytes:fs.statSync('WenCore-0.4.0-source.zip').size}},null,2))"
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: Benjamindaoson/WenCore
+        run: gh release upload v0.4.0 desktop/release/WenCore-0.4.0-Setup.exe WenCore-0.4.0-source.zip WenCore-0.4.0-hashes.json --clobber

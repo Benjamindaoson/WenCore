@@ -1,0 +1,161 @@
+{
+  "at": "2026-12-28T19:11:45.145Z",
+  "exports": [
+    {
+      "file": "aiinfra-dev-sample.docx",
+      "losses": [
+        "列表标记转为普通文本",
+        "部分数学公式保留 LaTeX 源码，未转换为原生公式",
+        "基础公式转换为 Word 数学对象，排版及源码往返未经 Word 验证"
+      ]
+    },
+    {
+      "file": "aiinfra-dev-sample.epub",
+      "losses": []
+    },
+    {
+      "file": "aiinfra-dev-sample.html",
+      "losses": []
+    },
+    {
+      "file": "aiinfra-dev-sample.md",
+      "losses": [
+        "表格和列表使用内嵌 HTML"
+      ]
+    },
+    {
+      "file": "ch02-dev-sample.docx",
+      "losses": [
+        "部分数学公式保留 LaTeX 源码，未转换为原生公式",
+        "基础公式转换为 Word 数学对象，排版及源码往返未经 Word 验证",
+        "列表标记转为普通文本"
+      ]
+    },
+    {
+      "file": "ch02-dev-sample.epub",
+      "losses": []
+    },
+    {
+      "file": "ch02-dev-sample.html",
+      "losses": []
+    },
+    {
+      "file": "ch02-dev-sample.md",
+      "losses": [
+        "表格和列表使用内嵌 HTML"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "aiinfra-dev-sample.docx 包结构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.docx 表格",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.docx 代码文本",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.docx 正文",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.docx 公式",
+      "pass": true,
+      "detail": "OMML 16 个，LaTeX 回退 9 处"
+    },
+    {
+      "name": "aiinfra-dev-sample.epub mimetype 未压缩在首位",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.epub container→OPF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.epub OPF 元数据",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.epub 正文代码/公式",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.html 内容",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "aiinfra-dev-sample.md 内容",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.docx 包结构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.docx 表格",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.docx 代码文本",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.docx 正文",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.docx 公式",
+      "pass": true,
+      "detail": "OMML 16 个，LaTeX 回退 9 处"
+    },
+    {
+      "name": "ch02-dev-sample.epub mimetype 未压缩在首位",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.epub container→OPF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.epub OPF 元数据",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.epub 正文代码/公式",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.html 内容",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ch02-dev-sample.md 内容",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

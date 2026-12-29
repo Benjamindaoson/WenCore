@@ -1,0 +1,685 @@
+{
+  "project": "动手学 AI Infra",
+  "kind": "研发样本",
+  "disclaimer": "本书是 WenCore（文枢）项目的研发测试书稿，用于验证 WenDoc v1 文档模型、library() 存储与出版管线，不是用户正式书稿。D:\\MiniInfra 当前为空目录，属正常研发状态；MiniGPT 为本书规划中的配套最小 GPT 教学实现，尚未交付。书中不引用任何未真实运行的实验数据。",
+  "format": 1,
+  "storage": "data/book-aiinfra",
+  "granularity": "per-chapter",
+  "parts": [
+    {
+      "no": 1,
+      "title": "地基：模型、张量与硬件",
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "no": 2,
+      "title": "显存与数据布局",
+      "chapters": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "no": 3,
+      "title": "算子与内核",
+      "chapters": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "no": 4,
+      "title": "分布式训练",
+      "chapters": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "no": 5,
+      "title": "推理系统与服务",
+      "chapters": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "no": 6,
+      "title": "工程化与展望",
+      "chapters": [
+        25,
+        26
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "no": 1,
+      "slug": "ch01",
+      "title": "动手学 AI Infra 导论：MiniGPT、MiniInfra 与本书方法",
+      "status": "placeholder",
+      "file": "book/src/ch01.md",
+      "rev": 1,
+      "summary": "介绍本书定位：以最小 GPT 实现 MiniGPT 与书稿工程 MiniInfra 为主线，自底向上讲透 AI 基础设施。说明研发样本性质、真实数据原则与动手环境（NumPy/PyTorch/CUDA/Triton 等公开开源技术栈）。",
+      "plan": [
+        "为什么从最小实现学起",
+        "MiniGPT 与 MiniInfra 的角色",
+        "环境准备与真实数据原则",
+        "全书路线图"
+      ],
+      "docId": "2e58fda6-4a75-4c81-a3dc-73e4cb88e7f7",
+      "stats": {
+        "chars": 279,
+        "cjk": 175,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 2,
+      "slug": "ch02",
+      "title": "计算机如何存储和处理神经网络",
+      "status": "complete",
+      "file": "book/src/ch02.md",
+      "rev": 1,
+      "summary": "张量的内存本质（缓冲+形状+步长）、行主序与列主序、float32/float16/bfloat16 数值格式、GPU 显存层次（HBM/L2/SMEM/寄存器）、计算图与反向传播、roofline 与带宽瓶颈。含可运行 NumPy 代码与公式推导。",
+      "plan": [
+        "张量是一维内存上的多维视图",
+        "行主序、列主序与访存局部性",
+        "浮点格式：float32、float16 与 bfloat16",
+        "GPU 显存层次：HBM、L2、SMEM 与寄存器",
+        "计算图与反向传播",
+        "带宽瓶颈：roofline 视角",
+        "小结与动手练习"
+      ],
+      "docId": "a22f7e80-4061-4d72-8256-be6d34150dc4",
+      "stats": {
+        "chars": 6404,
+        "cjk": 2971,
+        "math": 25,
+        "codeBlocks": 5,
+        "tables": 3
+      }
+    },
+    {
+      "no": 3,
+      "slug": "ch03",
+      "title": "Transformer 与注意力机制的数学结构",
+      "status": "placeholder",
+      "file": "book/src/ch03.md",
+      "rev": 1,
+      "summary": "从缩放点积注意力出发推导 Transformer 块：QKV 投影、因果掩码、多头注意力、FFN 与残差/层归一化。给出 MiniGPT 将采用的最小结构与前向形状演算。",
+      "plan": [
+        "缩放点积注意力",
+        "因果掩码与自回归",
+        "多头与投影矩阵",
+        "FFN、残差与归一化",
+        "MiniGPT 结构蓝图"
+      ],
+      "docId": "9ee01b10-c372-42b3-ae46-61ce3e3eed87",
+      "stats": {
+        "chars": 233,
+        "cjk": 170,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 4,
+      "slug": "ch04",
+      "title": "从训练到推理：一个 token 的完整旅程",
+      "status": "placeholder",
+      "file": "book/src/ch04.md",
+      "rev": 1,
+      "summary": "以一个 token 为主线串起分词、嵌入、逐层前向、logits 与采样，再对照训练路径的损失与反向传播，建立全书的系统地图。",
+      "plan": [
+        "分词与嵌入",
+        "前向传播逐层拆解",
+        "采样策略",
+        "训练路径对照",
+        "系统地图"
+      ],
+      "docId": "0f21a8d0-4752-478d-9abd-c4b5860e2452",
+      "stats": {
+        "chars": 195,
+        "cjk": 162,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 5,
+      "slug": "ch05",
+      "title": "显存层次与带宽：HBM、L2、SMEM 与寄存器",
+      "status": "placeholder",
+      "file": "book/src/ch05.md",
+      "rev": 1,
+      "summary": "在第 2 章概览之上深入 GPU 存储层次：HBM 代际带宽、L2 分区、L1/共享内存配置与寄存器压力，讨论容量与带宽如何共同决定模型可运行性。",
+      "plan": [
+        "HBM 代际与公开规格",
+        "L2 与片上带宽",
+        "SMEM 配置与 bank conflict",
+        "寄存器压力与占用率",
+        "容量/带宽双约束"
+      ],
+      "docId": "ba2827d1-2a5e-4daa-ad3f-a731f3aebc97",
+      "stats": {
+        "chars": 232,
+        "cjk": 171,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 6,
+      "slug": "ch06",
+      "title": "张量布局与内存访问：行主序、stride 与合并访问",
+      "status": "placeholder",
+      "file": "book/src/ch06.md",
+      "rev": 1,
+      "summary": "把第 2 章的 stride 模型延伸到 GPU：合并访问、向量化加载、布局变换（NHWC/NCHW、转置内核）与对齐要求，用公开 CUDA 编程指南口径讲解。",
+      "plan": [
+        "合并访问的条件",
+        "向量化与对齐",
+        "转置与布局变换",
+        "stride 陷阱案例分析"
+      ],
+      "docId": "c15e8a10-22c2-45af-b9d8-b88c42ae9a3d",
+      "stats": {
+        "chars": 219,
+        "cjk": 164,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 7,
+      "slug": "ch07",
+      "title": "KV 缓存：原理、容量估算与分页管理",
+      "status": "placeholder",
+      "file": "book/src/ch07.md",
+      "rev": 1,
+      "summary": "推导 KV 缓存容量公式 M=2·L·H_kv·D·T·B，讨论 MHA/MQA/GQA 对缓存的影响，介绍 PagedAttention 的分页管理与碎片问题（对照 vLLM 公开论文与文档）。",
+      "plan": [
+        "为什么缓存 K/V",
+        "容量公式与算例",
+        "MQA/GQA",
+        "分页管理与碎片",
+        "缓存逐出与重算"
+      ],
+      "docId": "b015c4e6-5261-43dc-a239-d7cc990340bf",
+      "stats": {
+        "chars": 231,
+        "cjk": 155,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 8,
+      "slug": "ch08",
+      "title": "量化：INT8/INT4、GPTQ/AWQ 与反量化开销",
+      "status": "placeholder",
+      "file": "book/src/ch08.md",
+      "rev": 1,
+      "summary": "讲清对称/非对称量化、逐通道/逐组缩放，GPTQ 与 AWQ 的公开算法思想，权重量化对解码带宽的收益与反量化内核开销，以及精度评估方法。",
+      "plan": [
+        "量化映射与缩放",
+        "GPTQ/AWQ 思想",
+        "反量化与内核融合",
+        "精度评估口径"
+      ],
+      "docId": "14d71cf8-367e-4fe8-b7f1-c59abcb40dfa",
+      "stats": {
+        "chars": 213,
+        "cjk": 162,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 9,
+      "slug": "ch09",
+      "title": "显存预算：参数、梯度、优化器状态与激活",
+      "status": "placeholder",
+      "file": "book/src/ch09.md",
+      "rev": 1,
+      "summary": "建立训练显存预算表：参数/梯度/Adam 状态/激活各占多少，混合精度与梯度检查点如何改变预算，给出可复算的估算公式而非实测数字。",
+      "plan": [
+        "四类显存开销",
+        "Adam 状态推导",
+        "激活与检查点",
+        "预算表模板"
+      ],
+      "docId": "629e95c7-d2e9-47ef-8822-3f83dd345632",
+      "stats": {
+        "chars": 197,
+        "cjk": 169,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 10,
+      "slug": "ch10",
+      "title": "GPU 执行模型：SM、warp 与线程层次",
+      "status": "placeholder",
+      "file": "book/src/ch10.md",
+      "rev": 1,
+      "summary": "线程块/网格到 SM/warp 的映射、SIMT 执行与分歧、占用率与延迟隐藏，为后续内核章节建立执行模型词汇表。",
+      "plan": [
+        "线程层次",
+        "warp 与 SIMT",
+        "占用率",
+        "延迟隐藏"
+      ],
+      "docId": "72f99e28-b714-4efb-8657-2534344f4c7f",
+      "stats": {
+        "chars": 184,
+        "cjk": 138,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 11,
+      "slug": "ch11",
+      "title": "矩阵乘内核：tiling、Tensor Core 与 cuBLAS",
+      "status": "placeholder",
+      "file": "book/src/ch11.md",
+      "rev": 1,
+      "summary": "从朴素 GEMM 到分块共享内存版本，再到 Tensor Core MMA 指令与 cuBLAS/CUTLASS 公开接口，解释算力峰值为何难以达到。",
+      "plan": [
+        "朴素 GEMM 的瓶颈",
+        "tiling 与双缓冲",
+        "Tensor Core",
+        "cuBLAS/CUTLASS 概览"
+      ],
+      "docId": "8200e7ca-ecab-47ed-829a-3a1b361713f1",
+      "stats": {
+        "chars": 232,
+        "cjk": 129,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 12,
+      "slug": "ch12",
+      "title": "算子融合：从 elementwise 到 FlashAttention",
+      "status": "placeholder",
+      "file": "book/src/ch12.md",
+      "rev": 1,
+      "summary": "融合减少 HBM 往返的原理，逐元素/归约融合模式，FlashAttention 的在线 softmax 与分块思想（对照公开论文），讨论融合的边界与代价。",
+      "plan": [
+        "融合的带宽收益",
+        "逐元素与归约融合",
+        "在线 softmax",
+        "FlashAttention 分块",
+        "融合边界"
+      ],
+      "docId": "1d964aff-d388-4a95-b173-61d9091281c0",
+      "stats": {
+        "chars": 239,
+        "cjk": 150,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 13,
+      "slug": "ch13",
+      "title": "用 Triton 写第一个融合内核",
+      "status": "placeholder",
+      "file": "book/src/ch13.md",
+      "rev": 1,
+      "summary": "以公开 Triton 编译器为工具，从向量加法到融合 bias+GELU 内核，讲解块级编程模型、自动调优与正确性对拍方法。",
+      "plan": [
+        "Triton 编程模型",
+        "向量加法内核",
+        "融合 bias+GELU",
+        "自动调优与对拍"
+      ],
+      "docId": "d2676f65-939b-4f06-b3a0-f365490aa7fc",
+      "stats": {
+        "chars": 197,
+        "cjk": 146,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 14,
+      "slug": "ch14",
+      "title": "归一化、激活与采样内核",
+      "status": "placeholder",
+      "file": "book/src/ch14.md",
+      "rev": 1,
+      "summary": "LayerNorm/RMSNorm 的两遍归约与 Welford 数值稳定性、GELU/SiLU 激活、top-k/top-p 采样的并行实现难点与公开方案。",
+      "plan": [
+        "RMSNorm 内核",
+        "数值稳定归约",
+        "激活函数",
+        "top-k/top-p 采样"
+      ],
+      "docId": "5aa35d5c-9a48-48bc-aac7-e58e44d30b4c",
+      "stats": {
+        "chars": 207,
+        "cjk": 130,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 15,
+      "slug": "ch15",
+      "title": "数据并行与 AllReduce：NCCL 与环形拓扑",
+      "status": "placeholder",
+      "file": "book/src/ch15.md",
+      "rev": 1,
+      "summary": "数据并行的梯度同步语义，AllReduce 的环形/树形算法与带宽模型，NCCL 公开接口与拓扑感知，DDP 的桶式重叠。",
+      "plan": [
+        "数据并行语义",
+        "环形 AllReduce 推导",
+        "NCCL 与拓扑",
+        "DDP 梯度桶"
+      ],
+      "docId": "47feed31-2c8f-40e1-945c-54e1fdc1b79d",
+      "stats": {
+        "chars": 204,
+        "cjk": 142,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 16,
+      "slug": "ch16",
+      "title": "ZeRO 与优化器状态分片",
+      "status": "placeholder",
+      "file": "book/src/ch16.md",
+      "rev": 1,
+      "summary": "ZeRO-1/2/3 各分片什么、通信量如何变化（对照 DeepSpeed 公开论文），与 FSDP 的关系，给出显存/通信权衡公式。",
+      "plan": [
+        "ZeRO 三阶段",
+        "通信量分析",
+        "FSDP 对照",
+        "权衡公式"
+      ],
+      "docId": "222a1a21-87b5-455f-8828-27f6c2653bf8",
+      "stats": {
+        "chars": 186,
+        "cjk": 133,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 17,
+      "slug": "ch17",
+      "title": "张量并行与流水线并行",
+      "status": "placeholder",
+      "file": "book/src/ch17.md",
+      "rev": 1,
+      "summary": "Megatron-LM 的列/行切分与通信点、流水线并行的气泡与 1F1B 调度、序列并行与上下文并行概览，讨论混合并行的组合策略。",
+      "plan": [
+        "Megatron 切分",
+        "流水线气泡",
+        "1F1B 调度",
+        "混合并行策略"
+      ],
+      "docId": "9abc8799-12a1-484f-a6ed-0f812d8531af",
+      "stats": {
+        "chars": 190,
+        "cjk": 147,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 18,
+      "slug": "ch18",
+      "title": "混合精度训练与损失缩放",
+      "status": "placeholder",
+      "file": "book/src/ch18.md",
+      "rev": 1,
+      "summary": "fp16/bf16 混合精度的主权重与算子精度选择、动态损失缩放原理与溢出处理，对照 PyTorch AMP 公开文档说明 autocast/GradScaler。",
+      "plan": [
+        "主权重与算子精度",
+        "损失缩放",
+        "AMP 接口",
+        "溢出诊断"
+      ],
+      "docId": "213976e6-df60-40d1-8914-1cb9098cb568",
+      "stats": {
+        "chars": 199,
+        "cjk": 144,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 19,
+      "slug": "ch19",
+      "title": "检查点、容错与训练监控",
+      "status": "placeholder",
+      "file": "book/src/ch19.md",
+      "rev": 1,
+      "summary": "分布式检查点的一致性写入与恢复、异步保存、故障检测与弹性训练，训练指标（loss/grad norm/吞吐）监控与异常定位方法。",
+      "plan": [
+        "分布式检查点",
+        "异步保存",
+        "弹性与容错",
+        "监控指标"
+      ],
+      "docId": "0ac251de-97bb-4f08-bc8f-fb16348207ff",
+      "stats": {
+        "chars": 183,
+        "cjk": 151,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 20,
+      "slug": "ch20",
+      "title": "推理调度：continuous batching 与 PagedAttention",
+      "status": "placeholder",
+      "file": "book/src/ch20.md",
+      "rev": 1,
+      "summary": "静态批处理的浪费、迭代级调度的准入/逐出策略、PagedAttention 块表机制（对照 vLLM 公开论文），调度器与显存分配器的协同。",
+      "plan": [
+        "静态批的浪费",
+        "迭代级调度",
+        "块表与分配器",
+        "准入与逐出"
+      ],
+      "docId": "c2408716-53f1-4757-a1b5-cdf79846a4b0",
+      "stats": {
+        "chars": 217,
+        "cjk": 148,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 21,
+      "slug": "ch21",
+      "title": "预填充与解码：阶段分离与投机解码",
+      "status": "placeholder",
+      "file": "book/src/ch21.md",
+      "rev": 1,
+      "summary": "prefill 计算受限与 decode 带宽受限的本质差异、chunked prefill 与 P/D 分离部署、投机解码的接受率数学与公开实现。",
+      "plan": [
+        "两阶段特征",
+        "chunked prefill",
+        "P/D 分离",
+        "投机解码数学"
+      ],
+      "docId": "462d1a9a-7c1e-4053-86d6-01c3dae00edf",
+      "stats": {
+        "chars": 203,
+        "cjk": 141,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 22,
+      "slug": "ch22",
+      "title": "服务化：vLLM/SGLang 架构与 OpenAI 兼容 API",
+      "status": "placeholder",
+      "file": "book/src/ch22.md",
+      "rev": 1,
+      "summary": "剖析公开推理引擎的请求生命周期：API 层、调度器、模型执行器与 KV 管理，流式输出、结构化生成与多 LoRA 服务概览。",
+      "plan": [
+        "请求生命周期",
+        "引擎架构对照",
+        "流式与结构化输出",
+        "多 LoRA"
+      ],
+      "docId": "dbe86fc9-dc45-4f50-94a7-e9089d9013d1",
+      "stats": {
+        "chars": 201,
+        "cjk": 150,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 23,
+      "slug": "ch23",
+      "title": "性能度量：TTFT、TPOT、吞吐与 roofline",
+      "status": "placeholder",
+      "file": "book/src/ch23.md",
+      "rev": 1,
+      "summary": "定义延迟/吞吐指标与测量口径（预热、分位数、并发扫描），把第 2 章 roofline 用于推理瓶颈定位，强调真实测量而非引用二手数字。",
+      "plan": [
+        "指标定义",
+        "测量口径",
+        "并发扫描",
+        "roofline 定位"
+      ],
+      "docId": "83867f19-1880-45dd-ad28-c59be5758798",
+      "stats": {
+        "chars": 202,
+        "cjk": 147,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 24,
+      "slug": "ch24",
+      "title": "MiniInfra 实战：把 MiniGPT 部署成一个最小推理服务",
+      "status": "placeholder",
+      "file": "book/src/ch24.md",
+      "rev": 1,
+      "summary": "在 MiniInfra 工程中从零实现最小推理服务：加载 MiniGPT 权重、KV 缓存、贪心/温度采样与 HTTP 流式接口，全部代码真实运行后记录结果。",
+      "plan": [
+        "工程脚手架",
+        "权重加载",
+        "KV 缓存实现",
+        "采样与接口",
+        "真实运行记录"
+      ],
+      "docId": "8febde62-03af-4373-a5a5-7b4aacd08e05",
+      "stats": {
+        "chars": 219,
+        "cjk": 161,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 25,
+      "slug": "ch25",
+      "title": "正确性验证：数值对拍、单元测试与基准协议",
+      "status": "placeholder",
+      "file": "book/src/ch25.md",
+      "rev": 1,
+      "summary": "内核/量化/并行改动的正确性保障：参考实现对拍、容差选择、性质测试与基准协议设计，借鉴 WenCore 自身的 bench 方法论。",
+      "plan": [
+        "数值对拍",
+        "容差与误差源",
+        "性质测试",
+        "基准协议"
+      ],
+      "docId": "10b9545c-7aae-4cff-a3d9-d3f91fb3a1fd",
+      "stats": {
+        "chars": 190,
+        "cjk": 158,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    },
+    {
+      "no": 26,
+      "slug": "ch26",
+      "title": "编译栈与未来：torch.compile、图优化与硬件趋势",
+      "status": "placeholder",
+      "file": "book/src/ch26.md",
+      "rev": 1,
+      "summary": "图捕获与 Inductor/Triton 代码生成、算子融合自动化，以及公开硬件趋势（更大 HBM、更快互连、FP8/FP4）对 infra 设计的影响。",
+      "plan": [
+        "图捕获",
+        "Inductor 代码生成",
+        "自动融合",
+        "硬件趋势"
+      ],
+      "docId": "73e06106-c621-4d5f-a902-4e9c7aa66c0f",
+      "stats": {
+        "chars": 214,
+        "cjk": 143,
+        "math": 0,
+        "codeBlocks": 0,
+        "tables": 0
+      }
+    }
+  ],
+  "build": {
+    "tool": "book/build.mjs",
+    "builtAt": "2026-12-28T16:32:31.036Z"
+  }
+}

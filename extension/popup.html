@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>文枢 · 采集与回传</title>
+<style>
+body{font:13px/1.6 system-ui;width:300px;padding:12px;color:#18394a;margin:0}
+strong{font-size:14px}
+#status{margin:8px 0;min-height:2.4em;color:#40606e;word-break:break-all}
+#losses{margin:6px 0;color:#8a5a00;font-size:12px;max-height:110px;overflow:auto;white-space:pre-wrap}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button{background:#164f52;color:#fff;border:0;padding:7px 10px;border-radius:6px;cursor:pointer;font:inherit}
+button.secondary{background:#e8eef0;color:#164f52}
+button:disabled{opacity:.45;cursor:default}
+a{color:#164f52}
+label{display:block;margin-top:8px;color:#40606e}
+input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:5px 7px;border:1px solid #b9c8cd;border-radius:5px;margin-top:3px}
+.hint{font-size:11px;color:#7d939c;margin-top:8px}
+</style>
+<strong>文枢 · 当前页面</strong>
+<p id="status">选择操作。采集仅在你点击后执行。</p>
+<div id="losses"></div>
+<div class="row">
+  <button id="capture">采集选区</button>
+  <button id="message" class="secondary">整段保存</button>
+</div>
+<div class="row">
+  <button id="copy" class="secondary" disabled>原样复制</button>
+  <button id="word" class="secondary" disabled>导出 Word</button>
+  <button id="send" class="secondary" disabled>发送至当前项目</button>
+</div>
+<div class="row">
+  <button id="save" class="secondary" disabled>保存 JSON</button>
+  <a id="dl" hidden download="capture.wencapture.json">下载</a>
+</div>
+<label>桌面连接（可选，来自文枢地址栏 # 后的会话码）
+  <input type="text" id="conn" placeholder="http://127.0.0.1:端口/#会话码" autocomplete="off">
+</label>
+<div class="hint">默认离线：内容只存本机。发送需先安装 native host（native-host/install.ps1）或填写桌面连接。原始来源随内容一并记录。</div>
+<script src="vendor/purify.min.js"></script>
+<script src="engine/selection.js"></script>
+<script src="engine/message.js"></script>
+<script src="adapters/chatgpt.js"></script>
+<script src="adapters/gemini.js"></script>
+<script src="adapters/deepseek.js"></script>
+<script src="adapters/kimi.js"></script>
+<script src="adapters/qwen.js"></script>
+<script src="adapters/claude.js"></script>
+<script src="adapters/doubao.js"></script>
+<script src="adapters/generic.js"></script>
+<script src="popup.js"></script>
+</html>
