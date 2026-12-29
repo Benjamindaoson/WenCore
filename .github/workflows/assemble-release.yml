@@ -9,6 +9,7 @@ jobs:
       - name: Download, assemble, verify and upload
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: Benjamindaoson/WenCore
         run: |
           set -euo pipefail
           gh release download v0.4.0 --pattern 'WenCore-0.4.0-installer.part-*' --dir installer-chunks
