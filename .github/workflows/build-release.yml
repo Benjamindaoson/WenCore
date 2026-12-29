@@ -23,6 +23,7 @@ jobs:
           node desktop/build.mjs --dist
       - name: Verify packaged app
         run: |
+          New-Item -ItemType Directory -Force reports | Out-Null
           node desktop/verify.mjs desktop/release/win-unpacked/WenCore.exe desktop/release/win-unpacked/resources/app
           node desktop/verify-extra.mjs desktop/release/win-unpacked/WenCore.exe desktop/release/win-unpacked/resources/app
           node desktop/verify-runtime.mjs desktop/release/win-unpacked/WenCore.exe desktop/release/win-unpacked/resources/app
